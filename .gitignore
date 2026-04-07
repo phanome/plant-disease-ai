@@ -1,0 +1,9 @@
+# Python backend
+backend/venv/
+backend/__pycache__/
+*.pyc
+
+# Node frontend
+plant-disease-ai/node_modules/
+plant-disease-ai/dist/
+.DS_Store

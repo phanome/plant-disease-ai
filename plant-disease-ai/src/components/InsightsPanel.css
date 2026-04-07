@@ -1,0 +1,77 @@
+.insights-section {
+  padding: 4rem 0 6rem;
+  background-color: var(--background);
+  border-top: 1px solid var(--border);
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.insight-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.insight-icon-wrapper {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.cause-icon {
+  background-color: #FEF2F2;
+  color: #EF4444;
+}
+
+.symptoms-icon {
+  background-color: #FFFBEB;
+  color: #F59E0B;
+}
+
+.treatment-icon {
+  background-color: #F0FDF4;
+  color: #10B981;
+}
+
+.prevention-icon {
+  background-color: #EEF2FF;
+  color: #6366F1;
+}
+
+.insight-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.insight-text {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.insight-list {
+  padding-left: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.insight-list li {
+  margin-bottom: 0.6rem;
+}
+
+.insight-list li:last-child {
+  margin-bottom: 0;
+}

@@ -1,0 +1,145 @@
+.result-section {
+  padding: 2rem 0;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+}
+
+.header-icon {
+  color: var(--primary);
+}
+
+.heatmap-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--background);
+}
+
+.base-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Mock Heatmap using CSS radial gradient */
+.heatmap-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 60% 40%, 
+    rgba(239, 68, 68, 0.6) 0%, 
+    rgba(245, 158, 11, 0.4) 30%, 
+    rgba(16, 185, 129, 0.1) 60%, 
+    transparent 80%
+  );
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.viz-caption {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.diagnosis-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.diagnosis-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.plant-badge {
+  background-color: var(--primary-light);
+  color: var(--primary-hover);
+  padding: 0.4rem 1rem;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.confidence-score {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--success);
+  font-weight: 600;
+  background-color: var(--success-light);
+  padding: 0.4rem 1rem;
+  border-radius: 99px;
+}
+
+.diagnosis-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background-color: var(--background);
+  border-radius: var(--radius-md);
+}
+
+.status-icon {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 50%;
+}
+
+.status-disease {
+  background-color: var(--danger-light);
+  color: var(--danger);
+}
+
+.status-healthy {
+  background-color: var(--success-light);
+  color: var(--success);
+}
+
+.disease-name {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.diagnosis-summary {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
