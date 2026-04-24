@@ -6,6 +6,7 @@
   text-align: center;
 }
 
+/* ── Result grid ──────────────────────────────────────────────────────────── */
 .result-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -19,6 +20,7 @@
   }
 }
 
+/* ── Card header ──────────────────────────────────────────────────────────── */
 .card-header {
   display: flex;
   align-items: center;
@@ -31,10 +33,24 @@
   color: var(--primary);
 }
 
+/* Grad-CAM real-heatmap badge */
+.gradcam-badge {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  color: white;
+  padding: 0.2rem 0.6rem;
+  border-radius: 99px;
+}
+
+/* ── Heatmap container ────────────────────────────────────────────────────── */
 .heatmap-container {
   position: relative;
   width: 100%;
-  aspect-ratio: 4/3;
+  aspect-ratio: 4 / 3;
   border-radius: var(--radius-md);
   overflow: hidden;
   background-color: var(--background);
@@ -46,22 +62,15 @@
   object-fit: contain;
 }
 
-/* Mock Heatmap using CSS radial gradient */
-.heatmap-overlay {
+/* Real Grad-CAM overlay — blended PNG returned from the backend */
+.gradcam-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(
-    circle at 60% 40%, 
-    rgba(239, 68, 68, 0.6) 0%, 
-    rgba(245, 158, 11, 0.4) 30%, 
-    rgba(16, 185, 129, 0.1) 60%, 
-    transparent 80%
-  );
-  mix-blend-mode: multiply;
-  pointer-events: none;
+  object-fit: contain;
+  /* Slight fade-in so the heatmap doesn't pop in jarringly */
+  animation: fadeIn 0.5s ease forwards;
 }
 
 .viz-caption {
@@ -71,6 +80,7 @@
   text-align: center;
 }
 
+/* ── Diagnosis card ───────────────────────────────────────────────────────── */
 .diagnosis-card {
   display: flex;
   flex-direction: column;
@@ -96,11 +106,20 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--success);
   font-weight: 600;
-  background-color: var(--success-light);
   padding: 0.4rem 1rem;
   border-radius: 99px;
+}
+
+/* Green badge for high confidence (≥80%), amber for medium (<80%) */
+.confidence-score.conf-high {
+  color: var(--success);
+  background-color: var(--success-light);
+}
+
+.confidence-score.conf-medium {
+  color: var(--warning);
+  background-color: var(--warning-light);
 }
 
 .diagnosis-body {
@@ -142,4 +161,62 @@
   color: var(--text-secondary);
   font-size: 1.1rem;
   line-height: 1.6;
+}
+
+/* ── Out-of-scope card ────────────────────────────────────────────────────── */
+.out-of-scope-card {
+  max-width: 600px;
+  margin: 2rem auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 2.5rem;
+  border: 1.5px dashed var(--warning);
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+}
+
+.oos-icon-wrapper {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background-color: var(--warning-light);
+  color: var(--warning);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.oos-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.oos-message {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.oos-confidence-badge {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--warning);
+  background-color: var(--warning-light);
+  padding: 0.3rem 0.9rem;
+  border-radius: 99px;
+  margin-bottom: 1.25rem;
+}
+
+.oos-hint {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  background-color: rgba(255, 255, 255, 0.7);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
 }

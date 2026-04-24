@@ -1,9 +1,34 @@
-# Python backend
+# Virtual environments
 backend/venv/
-backend/__pycache__/
-*.pyc
-
-# Node frontend
+node_modules/
 plant-disease-ai/node_modules/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# ML Models
+*.h5
+*.keras
+*.pt
+*.onnx
+models/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+backend/__pycache__/
+
+# Build directories
+dist/
+build/
 plant-disease-ai/dist/
+plant-disease-ai/dist-ssr/
+
+# Editor and OS
 .DS_Store
+.idea/
+.vscode/
